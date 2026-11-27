@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xinyu Wang — Building with AI</title>
+<meta name="description" content="Xinyu Wang — a builder who uses and creates AI tools to ship real things.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23211B14'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23C4471B' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* P5 H4 E5 S4 R5 V5 */
+/* ============================================================
+   xinyuwang.ai — personal profile template
+   Design: warm editorial · burnt-orange accent · serif display
+   Content marked [REPLACE] is placeholder — swap with real info.
+   ============================================================ */
+
+:root {
+  --bg:        #FAF6EF;   /* warm cream — not pure white */
+  --bg-soft:   #F3ECE0;
+  --ink:       #211B14;   /* warm near-black */
+  --muted:     #6E6355;
+  --faint:     #7A6D5B;
+  --line:      #E5DCCB;
+  --accent:    #C4471B;   /* burnt orange */
+  --accent-ink:#8F3212;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --maxw: 1080px;
+  --pad: clamp(20px, 5vw, 48px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+a { color: inherit; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 16px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: 22px;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.wordmark em { color: var(--accent); font-style: italic; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  padding: 6px 2px;
+  transition: color 0.15s ease;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.nav-cta {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff !important;
+  background: var(--ink);
+  padding: 9px 18px !important;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+.nav-cta:hover { background: var(--accent); }
+
+/* ---------- shared layout ---------- */
+section { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+.section-block { padding: clamp(72px, 10vw, 120px) 0; border-bottom: 1px solid var(--line); }
+
+.kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kicker::after {
+  content: "";
+  height: 1px;
+  width: 44px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: clamp(72px, 11vw, 140px) var(--pad) clamp(56px, 8vw, 96px);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 7.5vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  max-width: 16ch;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  margin-top: 32px;
+  max-width: 52ch;
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.hero-sub strong { color: var(--ink); font-weight: 600; }
+.hero-actions {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  min-height: 44px;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+.btn-ghost:hover { border-color: var(--ink); background: var(--bg-soft); }
+.hero-scroll {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-scroll::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--faint);
+}
+
+/* ---------- about ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(24px, 6vw, 80px);
+}
+.about-body p { margin-bottom: 18px; max-width: 62ch; }
+.about-body p:last-child { margin-bottom: 0; }
+.about-body .lead {
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.about-facts {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fact {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--bg);
+}
+
+/* ---------- toolkit ---------- */
+.tool-list { list-style: none; }
+.tool-row {
+  display: grid;
+  grid-template-columns: 220px 1fr auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 22px 8px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s ease;
+}
+.tool-row:hover { background: var(--bg-soft); }
+.tool-row:first-child { border-top: 1px solid var(--line); }
+.tool-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--ink);
+}
+.tool-desc { color: var(--muted); max-width: 52ch; }
+.tool-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- projects ---------- */
+.proj-list { list-style: none; }
+.proj-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(16px, 3vw, 36px);
+  align-items: baseline;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.proj-row:first-child { border-top: 1px solid var(--line); }
+.proj-row:hover { background: var(--bg-soft); transform: translateX(10px); }
+.proj-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--bg-soft);
+}
+.proj-num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--faint);
+}
+.proj-main h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.15;
+}
+.proj-main p {
+  margin-top: 6px;
+  color: var(--muted);
+  max-width: 56ch;
+}
+.proj-tags {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.proj-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.proj-arrow {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: var(--accent);
+  transition: transform 0.15s ease;
+}
+.proj-row:hover .proj-arrow { transform: translateX(6px); }
+.proj-placeholder-note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--faint);
+  font-style: italic;
+}
+
+/* ---------- contact ---------- */
+.contact { border-bottom: none; }
+.contact h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 5.5vw, 60px);
+  line-height: 1.1;
+  max-width: 18ch;
+  margin-bottom: 36px;
+}
+.contact h2 em { font-style: italic; color: var(--accent); }
+.contact-email {
+  font-family: var(--serif);
+  font-size: clamp(26px, 4vw, 44px);
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 4px;
+  transition: color 0.15s ease;
+}
+.contact-email:hover { color: var(--accent); }
+.contact-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.contact-links {
+  margin-top: 36px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.contact-links a {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 2px;
+  transition: color 0.15s ease;
+}
+.contact-links a:hover { color: var(--accent); }
+.contact-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.contact-note { margin-top: 32px; font-size: 14px; color: var(--faint); max-width: 48ch; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 28px var(--pad) 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; gap: 20px; }
+  .tool-row { grid-template-columns: 1fr; gap: 6px; }
+  .tool-tag { white-space: normal; }
+  .proj-row { grid-template-columns: 1fr; gap: 8px; }
+  .proj-arrow { display: none; }
+  .nav-links { display: none; }
+  .header-inner { padding-top: 14px; padding-bottom: 14px; }
+  body { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#top">Xinyu<em> Wang</em></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#toolkit">AI Toolkit</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a class="nav-cta" href="#contact">Say hello</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Introduction">
+    <p class="hero-meta">Xinyu Wang · [REPLACE: Location] · [REPLACE: Year]</p>
+    <h1>I build practical things <em>with AI</em>.</h1>
+    <p class="hero-sub">
+      I'm a builder who treats AI as a material — fluent across the major tools,
+      and comfortable making my own: <strong>workflows, automations, and small apps
+      that solve real problems.</strong>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">See my projects</a>
+      <a class="btn btn-ghost" href="#contact">Contact me</a>
+      <span class="hero-scroll">Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section-block" id="about" aria-label="About">
+    <p class="kicker">01 — About</p>
+    <div class="about-grid">
+      <div></div>
+      <div class="about-body">
+        <p class="lead">
+          I use AI every day — and I build with it. [REPLACE: 2-3 sentence personal intro.
+          Who you are, what you do, what you care about.]
+        </p>
+        <p>
+          [REPLACE: A short paragraph on your background — work, study, or what led you here.
+          Keep it human, skip the buzzwords.]
+        </p>
+        <p>
+          [REPLACE: Optional third paragraph — a notable result, a habit, or a sentence on
+          what you're looking for next.]
+        </p>
+        <div class="about-facts">
+          <span class="fact">[REPLACE: Fact 1 — e.g. Based in Beijing]</span>
+          <span class="fact">[REPLACE: Fact 2 — e.g. Working in e-commerce]</span>
+          <span class="fact">[REPLACE: Fact 3 — e.g. English · 中文]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI TOOLKIT ============ -->
+  <section class="section-block" id="toolkit" aria-label="AI Toolkit">
+    <p class="kicker">02 — AI Toolkit</p>
+    <p style="margin-bottom:36px; color:var(--muted); max-width:56ch;">
+      The tools I work with daily — and the skills to wire them into real workflows.
+      [REPLACE: Edit this list to match your own stack.]
+    </p>
+    <ul class="tool-list">
+      <li class="tool-row">
+        <span class="tool-name">LLM Platforms</span>
+        <span class="tool-desc">ChatGPT, Claude, Gemini — writing, analysis, planning, and rapid decision support.</span>
+        <span class="tool-tag">Daily driver</span>
+      </li>
+      <li class="tool-row">
+        <span class="tool-name">AI Coding</span>
+        <span class="tool-desc">Cursor, Copilot, Claude Code — shipping features and fixing bugs at machine speed.</span>
+        <span class="tool-tag">Build</span>
+      </li>
+      <li class="tool-row">
+        <span class="tool-name">Automation</span>
+        <span class="tool-desc">n8n, Make, Zapier — connecting tools into pipelines that run themselves.</span>
+        <span class="tool-tag">Pipeline</span>
+      </li>
+      <li class="tool-row">
+        <span class="tool-name">Agents &amp; Workflows</span>
+        <span class="tool-desc">Designing multi-step AI workflows — retrieval, tool use, handoffs — for real tasks.</span>
+        <span class="tool-tag">Custom</span>
+      </li>
+      <li class="tool-row">
+        <span class="tool-name">Media &amp; Design</span>
+        <span class="tool-desc">AI image, video and design tools for product visuals, content and brand assets.</span>
+        <span class="tool-tag">Creative</span>
+      </li>
+      <li class="tool-row">
+        <span class="tool-name">Research &amp; Data</span>
+        <span class="tool-desc">AI-powered search, scraping and analysis for market and competitor research.</span>
+        <span class="tool-tag">Analysis</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section-block" id="projects" aria-label="Projects">
+    <p class="kicker">03 — Projects</p>
+    <p style="margin-bottom:36px; color:var(--muted); max-width:56ch;">
+      Small AI-powered tools I've built to get real work done.
+      [REPLACE: Swap in your own projects — name, one-line description, link.]
+    </p>
+    <ul class="proj-list">
+      <li>
+        <a class="proj-row" href="#" aria-label="[REPLACE: link to project 1]">
+          <span class="proj-num">01</span>
+          <span class="proj-main">
+            <h3>AI Listing Generator</h3>
+            <p>Turning raw product specs into polished, conversion-ready e-commerce listings in one pass.</p>
+            <span class="proj-tags">
+              <span class="proj-tag">AI</span>
+              <span class="proj-tag">E-commerce</span>
+            </span>
+          </span>
+          <span class="proj-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="proj-row" href="#" aria-label="[REPLACE: link to project 2]">
+          <span class="proj-num">02</span>
+          <span class="proj-main">
+            <h3>Competitor Monitor</h3>
+            <p>A daily digest that watches competitor pricing and listings, so decisions come from data, not guesswork.</p>
+            <span class="proj-tags">
+              <span class="proj-tag">Automation</span>
+              <span class="proj-tag">Research</span>
+            </span>
+          </span>
+          <span class="proj-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="proj-row" href="#" aria-label="[REPLACE: link to project 3]">
+          <span class="proj-num">03</span>
+          <span class="proj-main">
+            <h3>Personal AI Workflows</h3>
+            <p>A growing toolkit of custom prompts, agents and automations that quietly save hours every week.</p>
+            <span class="proj-tags">
+              <span class="proj-tag">Workflow</span>
+              <span class="proj-tag">Agents</span>
+            </span>
+          </span>
+          <span class="proj-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+    <p class="proj-placeholder-note">* The three projects above are placeholders — replace with your real builds and real links.</p>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section-block contact" id="contact" aria-label="Contact">
+    <p class="kicker">04 — Contact</p>
+    <h2>Have a project, an idea, or just want to <em>talk AI?</em></h2>
+    <a class="contact-email" href="mailto:hello@xinyuwang.ai">hello@xinyuwang.ai</a>
+    <div class="contact-links">
+      <a href="https://github.com/[REPLACE]" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/[REPLACE]" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://twitter.com/[REPLACE]" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <p class="contact-note">[REPLACE: Your real email address. This page is a template — every bracketed field is meant to be swapped out.]</p>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <span>© 2026 Xinyu Wang</span>
+  <span>Built with AI — obviously.</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  // Reveal sections on scroll
+  var revealEls = document.querySelectorAll('.section-block, .hero');
+  revealEls.forEach(function (el) { el.classList.add('reveal'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+
+</body>
+</html>
